@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Shopping.af</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon"><i class="fas fa-shopping-bag"></i></span>
+                    <span class="logo-text">Shopping<span class="logo-highlight">.af</span></span>
+                </a>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Categories</h1>
+            <p>Browse products by category</p>
+        </div>
+    </section>
+
+    <!-- Categories Overview -->
+    <section class="categories-overview">
+        <div class="container">
+            <div class="categories-grid-large">
+                <a href="#electronics" class="category-card-large">
+                    <div class="category-bg" style="background: linear-gradient(135deg, #ef4444, #3b82f6);">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Electronics</h3>
+                        <p>Latest gadgets, smartphones, laptops, and more</p>
+                        <span class="product-count">24 Products</span>
+                    </div>
+                </a>
+                <a href="#fashion" class="category-card-large">
+                    <div class="category-bg" style="background: linear-gradient(135deg, #22c55e, #3b82f6);">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Fashion</h3>
+                        <p>Trendy clothing, shoes, and accessories for all</p>
+                        <span class="product-count">36 Products</span>
+                    </div>
+                </a>
+                <a href="#home" class="category-card-large">
+                    <div class="category-bg" style="background: linear-gradient(135deg, #ef4444, #22c55e);">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Home & Living</h3>
+                        <p>Furniture, decor, and essentials for your home</p>
+                        <span class="product-count">18 Products</span>
+                    </div>
+                </a>
+                <a href="#books" class="category-card-large">
+                    <div class="category-bg" style="background: linear-gradient(135deg, #3b82f6, #22c55e);">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Books</h3>
+                        <p>Fiction, non-fiction, educational, and more</p>
+                        <span class="product-count">42 Products</span>
+                    </div>
+                </a>
+                <a href="#accessories" class="category-card-large">
+                    <div class="category-bg" style="background: linear-gradient(135deg, #ef4444, #8b5cf6);">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Accessories</h3>
+                        <p>Watches, jewelry, bags, and tech accessories</p>
+                        <span class="product-count">28 Products</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Electronics Category -->
+    <section id="electronics" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-laptop"></i> Electronics</h2>
+                <a href="products.html?category=electronics" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="electronicsProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Category -->
+    <section id="fashion" class="category-section alt-bg">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-tshirt"></i> Fashion</h2>
+                <a href="products.html?category=fashion" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="fashionProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Home & Living Category -->
+    <section id="home" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-home"></i> Home & Living</h2>
+                <a href="products.html?category=home" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="homeProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Category -->
+    <section id="books" class="category-section alt-bg">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-book"></i> Books</h2>
+                <a href="products.html?category=books" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="booksProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Category -->
+    <section id="accessories" class="category-section">
+        <div class="container">
+            <div class="category-header">
+                <h2><i class="fas fa-headphones"></i> Accessories</h2>
+                <a href="products.html?category=accessories" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid" id="accessoriesProducts">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-shopping-bag"></i></span>
+                        <span class="logo-text">Shopping<span class="logo-highlight">.af</span></span>
+                    </div>
+                    <p>Your trusted online shopping destination. Quality products, great prices, excellent service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="categories.html#electronics">Electronics</a></li>
+                        <li><a href="categories.html#fashion">Fashion</a></li>
+                        <li><a href="categories.html#home">Home & Living</a></li>
+                        <li><a href="categories.html#books">Books</a></li>
+                        <li><a href="categories.html#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Shopping Street, Kabul, Afghanistan</p>
+                    <p><i class="fas fa-phone"></i> +93 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@shopping.af</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shopping.af – All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

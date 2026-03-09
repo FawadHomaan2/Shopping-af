@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Shopping.af</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon"><i class="fas fa-shopping-bag"></i></span>
+                    <span class="logo-text">Shopping<span class="logo-highlight">.af</span></span>
+                </a>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="account.html" class="active">Account</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Account</h1>
+            <p>Sign in or create a new account</p>
+        </div>
+    </section>
+
+    <!-- Account Section -->
+    <section class="account-section">
+        <div class="container">
+            <div class="account-container">
+                <!-- Sign In Form -->
+                <div class="account-box" id="signInBox">
+                    <div class="account-header">
+                        <h2><i class="fas fa-sign-in-alt"></i> Sign In</h2>
+                        <p>Welcome back! Please enter your details.</p>
+                    </div>
+                    <form id="signInForm" class="account-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <span class="error-message" id="loginEmailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                                <button type="button" class="toggle-password" data-target="loginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="loginPasswordError"></span>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </form>
+                    <div id="signInSuccess" class="form-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Welcome Back!</h3>
+                        <p>You have successfully signed in.</p>
+                    </div>
+                    <div class="account-footer">
+                        <p>Don't have an account? <a href="#" id="showSignUp">Sign Up</a></p>
+                    </div>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div class="account-box" id="signUpBox" style="display: none;">
+                    <div class="account-header">
+                        <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+                        <p>Create your account to start shopping.</p>
+                    </div>
+                    <form id="signUpForm" class="account-form">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="registerName" name="name" placeholder="Enter your full name" required>
+                            </div>
+                            <span class="error-message" id="registerNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="registerEmail" name="email" placeholder="Enter your email" required>
+                            </div>
+                            <span class="error-message" id="registerEmailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerPassword" name="password" placeholder="Create a password" required>
+                                <button type="button" class="toggle-password" data-target="registerPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="registerPasswordError"></span>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirm Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerConfirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="toggle-password" data-target="registerConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="registerConfirmPasswordError"></span>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms & Conditions</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                    </form>
+                    <div id="signUpSuccess" class="form-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Account Created!</h3>
+                        <p>Your account has been successfully created. Please sign in.</p>
+                    </div>
+                    <div class="account-footer">
+                        <p>Already have an account? <a href="#" id="showSignIn">Sign In</a></p>
+                    </div>
+                </div>
+
+                <!-- User Dashboard (shown after login) -->
+                <div class="account-dashboard" id="userDashboard" style="display: none;">
+                    <div class="dashboard-sidebar">
+                        <div class="user-profile">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 id="userName">John Doe</h3>
+                            <p id="userEmail">john@example.com</p>
+                        </div>
+                        <nav class="dashboard-nav">
+                            <a href="#" class="dashboard-link active" data-tab="orders">
+                                <i class="fas fa-shopping-bag"></i> My Orders
+                            </a>
+                            <a href="#" class="dashboard-link" data-tab="profile">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="#" class="dashboard-link" data-tab="addresses">
+                                <i class="fas fa-map-marker-alt"></i> Addresses
+                            </a>
+                            <a href="#" class="dashboard-link" data-tab="wishlist">
+                                <i class="fas fa-heart"></i> Wishlist
+                            </a>
+                            <a href="#" id="logoutBtn" class="dashboard-link logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </nav>
+                    </div>
+                    <div class="dashboard-content">
+                        <!-- Orders Tab -->
+                        <div class="dashboard-tab active" id="ordersTab">
+                            <h2>My Orders</h2>
+                            <div class="orders-list" id="ordersList">
+                                <!-- Orders loaded by JavaScript -->
+                            </div>
+                        </div>
+                        <!-- Profile Tab -->
+                        <div class="dashboard-tab" id="profileTab">
+                            <h2>My Profile</h2>
+                            <form id="profileForm" class="account-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" value="John Doe" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" value="john@example.com" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" placeholder="Add phone number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                        <!-- Addresses Tab -->
+                        <div class="dashboard-tab" id="addressesTab">
+                            <h2>My Addresses</h2>
+                            <div class="addresses-list">
+                                <div class="address-card">
+                                    <div class="address-header">
+                                        <span class="badge badge-primary">Default</span>
+                                        <div class="address-actions">
+                                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                            <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                    <p><strong>John Doe</strong></p>
+                                    <p>123 Shopping Street</p>
+                                    <p>Kabul, Afghanistan</p>
+                                    <p>+93 123 456 789</p>
+                                </div>
+                                <button class="btn btn-outline btn-full">
+                                    <i class="fas fa-plus"></i> Add New Address
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Wishlist Tab -->
+                        <div class="dashboard-tab" id="wishlistTab">
+                            <h2>My Wishlist</h2>
+                            <div class="wishlist-grid" id="wishlistGrid">
+                                <p class="empty-state">Your wishlist is empty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-shopping-bag"></i></span>
+                        <span class="logo-text">Shopping<span class="logo-highlight">.af</span></span>
+                    </div>
+                    <p>Your trusted online shopping destination. Quality products, great prices, excellent service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="account.html">Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="categories.html#electronics">Electronics</a></li>
+                        <li><a href="categories.html#fashion">Fashion</a></li>
+                        <li><a href="categories.html#home">Home & Living</a></li>
+                        <li><a href="categories.html#books">Books</a></li>
+                        <li><a href="categories.html#accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Shopping Street, Kabul, Afghanistan</p>
+                    <p><i class="fas fa-phone"></i> +93 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@shopping.af</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Shopping.af – All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
